@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">NetWatch Portable — interface overview</title>
+  <desc id="desc">Synthetic illustration of the NetWatch dashboard with only documentation IP addresses and sample data.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#12303b" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.1" fill="#1d5260"/>
+    </pattern>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061e27"/>
+      <stop offset="0.52" stop-color="#020b11"/>
+      <stop offset="1" stop-color="#02080d"/>
+    </linearGradient>
+    <linearGradient id="topline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#70f5ff"/>
+      <stop offset="0.2" stop-color="#63f1ff" stop-opacity="0.25"/>
+      <stop offset="0.8" stop-color="#63f1ff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#63f1ff" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#63f1ff"/>
+      <stop offset="1" stop-color="#58ffb2"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="globeClip"><circle cx="1450" cy="265" r="86"/></clipPath>
+    <style>
+      .mono{font-family:"Fira Mono","Cascadia Mono",Consolas,monospace}
+      .sans{font-family:"United Sans Medium","Segoe UI",Arial,sans-serif}
+      .cyan{fill:#63f1ff}.green{fill:#58ffb2}.yellow{fill:#ffd166}.purple{fill:#b69cff}
+      .orange{fill:#ffa657}.red{fill:#ff6584}.white{fill:#e9fcff}.muted{fill:#a8d8df}
+      .dim{fill:#679ca8}.dimmer{fill:#315c68}
+      .panel{fill:url(#panel);stroke:#1894a8;stroke-width:1}
+      .title{font-size:10px;font-weight:700;letter-spacing:1.5px}
+      .kv{font-size:11px}.small{font-size:9px}.tiny{font-size:8px}
+      .value{font-size:18px;font-weight:700}.big{font-size:24px;fill:#63f1ff}
+      .cell{fill:#ffffff;stroke:#1c7789;stroke-width:0.6}
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#020b11"/>
+  <rect width="1600" height="900" fill="url(#grid)" opacity="0.72"/>
+
+  <!-- LEFT COLUMN -->
+  <g class="mono">
+    <text x="20" y="22" class="sans dim" font-size="10" letter-spacing="1.5">PANEL</text>
+    <text x="255" y="22" class="sans dim" font-size="10" letter-spacing="1.5">SYSTEM</text>
+    <line x1="20" x2="285" y1="31" y2="31" stroke="#315c68"/>
+    <text x="22" y="78" class="big" font-size="36" letter-spacing="2">18:30:12</text>
+    <text x="22" y="108" class="dim small">2026 · 12 · 17</text>
+    <text x="112" y="108" class="dim small">UPTIME</text><text x="172" y="108" class="white small">0d 04:18</text>
+    <text x="235" y="108" class="dim small">POWER</text><text x="235" y="125" class="white small">AC</text>
+    <line x1="20" x2="285" y1="140" y2="140" stroke="#315c68"/>
+    <text x="22" y="160" class="dim small">CPU USAGE</text>
+    <text x="22" y="178" class="muted small">#1-8</text><text x="80" y="178" class="dim small">17%</text>
+    <path d="M108 180 L130 168 L150 176 L172 163 L190 174 L212 170 L238 181 L262 167 L282 176" fill="none" stroke="#63f1ff" stroke-width="1.4"/>
+    <text x="22" y="202" class="muted small">#9-16</text><text x="80" y="202" class="dim small">22%</text>
+    <path d="M108 204 L132 198 L150 204 L172 190 L194 198 L216 188 L240 201 L262 193 L282 203" fill="none" stroke="#63f1ff" stroke-width="1.4"/>
+    <line x1="20" x2="285" y1="220" y2="220" stroke="#315c68"/>
+    <text x="22" y="240" class="dim small">MEMORY</text><text x="125" y="240" class="muted small">USED 8.6 / 16 GB</text>
+    <g fill="#a8d8df">
+      <rect x="24" y="250" width="3" height="3"/><rect x="34" y="250" width="3" height="3"/><rect x="54" y="250" width="3" height="3"/><rect x="84" y="250" width="3" height="3"/><rect x="104" y="250" width="3" height="3"/><rect x="144" y="250" width="3" height="3"/><rect x="174" y="250" width="3" height="3"/><rect x="204" y="250" width="3" height="3"/><rect x="244" y="250" width="3" height="3"/><rect x="264" y="250" width="3" height="3"/>
+      <rect x="24" y="263" width="3" height="3"/><rect x="44" y="263" width="3" height="3"/><rect x="64" y="263" width="3" height="3"/><rect x="94" y="263" width="3" height="3"/><rect x="124" y="263" width="3" height="3"/><rect x="154" y="263" width="3" height="3"/><rect x="194" y="263" width="3" height="3"/><rect x="224" y="263" width="3" height="3"/><rect x="254" y="263" width="3" height="3"/>
+      <rect x="24" y="276" width="3" height="3"/><rect x="34" y="276" width="3" height="3"/><rect x="74" y="276" width="3" height="3"/><rect x="104" y="276" width="3" height="3"/><rect x="134" y="276" width="3" height="3"/><rect x="164" y="276" width="3" height="3"/><rect x="204" y="276" width="3" height="3"/><rect x="234" y="276" width="3" height="3"/><rect x="274" y="276" width="3" height="3"/>
+    </g>
+    <text x="22" y="310" class="dim small">SWAP</text><text x="60" y="310" class="dimmer small">▰▱▱▱</text><text x="248" y="310" class="dim small">0.1 GB</text>
+    <line x1="20" x2="285" y1="323" y2="323" stroke="#315c68"/>
+    <text x="22" y="344" class="sans white" font-size="13" font-weight="700" letter-spacing="1">TOP PROCESSES</text>
+    <text x="168" y="344" class="dim tiny">PID | NAME | CPU | MEM</text>
+    <g class="kv" font-size="11">
+      <text x="24" y="369" class="muted">804</text><text x="70" y="369" class="white">browser.exe</text><text x="205" y="369" class="muted">2.6%</text><text x="255" y="369" class="muted">3.2%</text>
+      <text x="24" y="392" class="muted">1216</text><text x="70" y="392" class="white">sample-app.exe</text><text x="205" y="392" class="muted">1.8%</text><text x="255" y="392" class="muted">4.1%</text>
+      <text x="24" y="415" class="muted">4</text><text x="70" y="415" class="white">System</text><text x="205" y="415" class="muted">0.3%</text><text x="255" y="415" class="muted">0.0%</text>
+      <text x="24" y="438" class="muted">512</text><text x="70" y="438" class="white">explorer.exe</text><text x="205" y="438" class="muted">0.2%</text><text x="255" y="438" class="muted">1.4%</text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN -->
+  <g class="mono">
+    <text x="1325" y="22" class="sans dim" font-size="10" letter-spacing="1.5">PANEL</text>
+    <text x="1550" y="22" class="sans dim" font-size="10" letter-spacing="1.5">NETWORK</text>
+    <line x1="1318" x2="1582" y1="31" y2="31" stroke="#315c68"/>
+    <text x="1322" y="58" class="sans white" font-size="15" font-weight="700" letter-spacing="1">NETWORK STATUS</text>
+    <text x="1322" y="79" class="dim small">STATE</text><text x="1390" y="79" class="white small">IPv4</text><text x="1480" y="79" class="dim small">Interface: WLAN</text>
+    <text x="1322" y="101" class="green" font-size="14">ONLINE</text><text x="1400" y="101" class="white" font-size="12">203.0.113.20</text><text x="1512" y="101" class="yellow" font-size="11">PING 22ms</text>
+    <line x1="1318" x2="1582" y1="116" y2="116" stroke="#315c68"/>
+    <text x="1322" y="142" class="sans white" font-size="15" font-weight="700" letter-spacing="1">WORLD VIEW</text>
+    <text x="1322" y="159" class="dim tiny">ENDPOINT LAT/LON</text><text x="1475" y="159" class="dimmer tiny">SAMPLE DEMO</text>
+    <circle cx="1450" cy="268" r="92" fill="none" stroke="#1c7789" stroke-width="0.7"/>
+    <circle cx="1450" cy="268" r="76" fill="none" stroke="#315c68" stroke-width="0.6" stroke-dasharray="2 4"/>
+    <g clip-path="url(#globeClip)">
+      <g stroke="#7ad9e4" stroke-width="1" opacity="0.8">
+        <path d="M1450 173V363M1416 179Q1370 268 1416 356M1380 198Q1330 268 1380 338"/>
+        <path d="M1368 230H1532M1362 268H1538M1370 306H1530"/>
+        <path d="M1460 190Q1510 250 1525 310M1438 190Q1405 248 1400 320" stroke-dasharray="2 6"/>
+      </g>
+      <g fill="#8deaf3" opacity="0.55">
+        <circle cx="1398" cy="243" r="2"/><circle cx="1408" cy="250" r="2"/><circle cx="1423" cy="238" r="2"/><circle cx="1433" cy="255" r="2"/><circle cx="1446" cy="246" r="2"/><circle cx="1474" cy="232" r="2"/><circle cx="1484" cy="245" r="2"/><circle cx="1491" cy="260" r="2"/><circle cx="1463" cy="284" r="2"/><circle cx="1450" cy="299" r="2"/><circle cx="1476" cy="304" r="2"/><circle cx="1493" cy="296" r="2"/><circle cx="1424" cy="292" r="2"/><circle cx="1438" cy="309" r="2"/>
+      </g>
+      <circle cx="1370" cy="252" r="4" fill="#ffd166" filter="url(#glow)"/>
+      <circle cx="1500" cy="284" r="4" fill="#58ffb2" filter="url(#glow)"/>
+    </g>
+    <line x1="1318" x2="1582" y1="380" y2="380" stroke="#315c68"/>
+    <text x="1322" y="404" class="sans white" font-size="15" font-weight="700" letter-spacing="1">NETWORK TRAFFIC</text>
+    <text x="1322" y="422" class="dim small">TOTAL</text><text x="1430" y="422" class="dim small">1.7 MB OUT · 6.9 MB IN</text>
+    <g stroke="#315c68" stroke-width="0.5"><path d="M1325 445H1570M1325 485H1570M1325 525H1570M1325 565H1570"/></g>
+    <path d="M1328 535 L1350 530 L1366 540 L1380 512 L1395 520 L1412 499 L1430 506 L1448 480 L1462 510 L1480 500 L1498 524 L1515 512 L1532 520 L1550 498 L1570 508" fill="none" stroke="#8cebf3" stroke-width="1.5"/>
+    <path d="M1328 548 L1350 546 L1366 550 L1380 540 L1395 544 L1412 535 L1430 541 L1448 532 L1462 538 L1480 534 L1498 545 L1515 538 L1532 542 L1550 537 L1570 541" fill="none" stroke="#58ffb2" stroke-width="1.1" opacity="0.7"/>
+  </g>
+
+  <!-- MAIN TERMINAL -->
+  <g class="mono">
+    <rect x="310" y="40" width="990" height="610" rx="2" class="panel"/>
+    <rect x="310" y="40" width="990" height="2" fill="url(#topline)"/>
+    <rect x="320" y="40" width="150" height="22" fill="#c5fbff"/>
+    <text x="356" y="55" class="sans" font-size="11" font-weight="700" fill="#021016">MAIN - sample</text>
+    <text x="520" y="55" class="sans dim" font-size="10">EMPTY</text><text x="682" y="55" class="sans dim" font-size="10">EMPTY</text><text x="842" y="55" class="sans dim" font-size="10">EMPTY</text><text x="1000" y="55" class="sans dim" font-size="10">EMPTY</text>
+    <line x1="310" x2="1300" y1="62" y2="62" stroke="#1d6576"/>
+    <text x="322" y="82" class="cyan" font-size="11" font-weight="700">◢ NETWATCH ▸ LIVE NETWORK TELEMETRY</text>
+    <text x="1010" y="82" class="cyan small">NETOPS HUD // 2026-12-17 18:30:12</text>
+    <text x="322" y="101" class="green small">● LIVE</text>
+    <text x="380" y="101" class="dim small">IF WLAN · 192.168.1.20</text>
+    <text x="580" y="101" class="dim small">TSHARK 4.6.10</text>
+    <text x="720" y="101" class="dim small">CAPTURE 00:01:20</text>
+    <text x="870" y="101" class="white small">FRAMES 12,904</text>
+    <text x="1000" y="101" class="dim small">FOCUS</text><text x="1042" y="101" class="yellow small">203.0.113.42</text>
+    <line x1="320" x2="1290" y1="112" y2="112" stroke="#1d6576"/>
+    <g font-size="11">
+      <rect x="322" y="122" width="140" height="32" fill="#03151d" stroke="#1c7789"/><text x="332" y="134" class="green tiny">▼ DOWNLOAD</text><text x="430" y="145" class="white" text-anchor="end">48.2 KB/s</text>
+      <rect x="470" y="122" width="140" height="32" fill="#03151d" stroke="#1c7789"/><text x="480" y="134" class="cyan tiny">▲ UPLOAD</text><text x="598" y="145" class="white" text-anchor="end">6.1 KB/s</text>
+      <rect x="618" y="122" width="140" height="32" fill="#03151d" stroke="#1c7789"/><text x="628" y="134" class="yellow tiny">◆ PACKETS/s</text><text x="746" y="145" class="white" text-anchor="end">186.4/s</text>
+      <rect x="766" y="122" width="190" height="32" fill="#03151d" stroke="#1c7789"/><text x="776" y="134" class="purple tiny">● TCP SOCKETS</text><text x="944" y="145" class="white" text-anchor="end">42 EST · 21 LST</text>
+    </g>
+    <text x="322" y="178" class="cyan small" font-weight="700">◢ LIVE PACKET STREAM</text><text x="560" y="178" class="dim small">// TSHARK WIRE CAPTURE · BUFFER 300 FRAMES</text>
+    <text x="322" y="194" class="dim tiny">TIME          ⇅ PROTO       LEN SOURCE                    DESTINATION               WIRESHARK / PROTOCOL INFO</text>
+    <g font-size="10.5">
+      <text x="322" y="212" class="dim">18:30:11.980</text><text x="430" y="212" class="green">▼</text><text x="450" y="212" class="green">TLSv1.3</text><text x="524" y="212" class="muted">612</text><text x="568" y="212" class="cyan">203.0.113.42:443</text><text x="742" y="212" class="cyan">:55812</text><text x="870" y="212" class="white">Application Data</text>
+      <text x="322" y="230" class="dim">18:30:11.975</text><text x="430" y="230" class="cyan">▲</text><text x="450" y="230" class="cyan">TCP</text><text x="524" y="230" class="muted">54</text><text x="568" y="230" class="cyan">:55812</text><text x="742" y="230" class="cyan">203.0.113.42:443</text><text x="870" y="230" class="muted">55812 → 443 [ACK] Seq=18 Ack=3916 Win=252 Len=0</text>
+      <text x="322" y="248" class="dim">18:30:11.968</text><text x="430" y="248" class="green">▼</text><text x="450" y="248" class="green">TLSv1.3</text><text x="524" y="248" class="muted">118</text><text x="568" y="248" class="cyan">203.0.113.42:443</text><text x="742" y="248" class="cyan">:55812</text><text x="870" y="248" class="white">Application Data</text>
+      <text x="322" y="266" class="dim">18:30:11.960</text><text x="430" y="266" class="cyan">▲</text><text x="450" y="266" class="cyan">TCP</text><text x="524" y="266" class="muted">74</text><text x="568" y="266" class="cyan">:55796</text><text x="742" y="266" class="yellow">198.51.100.23:443</text><text x="870" y="266" class="muted">55796 → 443 [SYN] Seq=0 Win=64240 Len=0</text>
+      <text x="322" y="284" class="dim">18:30:11.952</text><text x="430" y="284" class="green">▼</text><text x="450" y="284" class="purple">DNS</text><text x="524" y="284" class="muted">78</text><text x="568" y="284" class="cyan">192.168.1.1:53</text><text x="742" y="284" class="cyan">:55795</text><text x="870" y="284" class="white">Standard query response 0x1a2b A api.example.com</text>
+      <text x="322" y="302" class="dim">18:30:11.940</text><text x="430" y="302" class="cyan">▲</text><text x="450" y="302" class="purple">DNS</text><text x="524" y="302" class="muted">71</text><text x="568" y="302" class="cyan">:55795</text><text x="742" y="302" class="cyan">192.168.1.1:53</text><text x="870" y="302" class="white">Standard query 0x1a2b A api.example.com</text>
+      <text x="322" y="320" class="dim">18:30:11.911</text><text x="430" y="320" class="green">▼</text><text x="450" y="320" class="green">TLSv1.3</text><text x="524" y="320" class="muted">390</text><text x="568" y="320" class="cyan">203.0.113.42:443</text><text x="742" y="320" class="cyan">:55780</text><text x="870" y="320" class="white">Application Data</text>
+    </g>
+    <line x1="322" x2="1290" y1="336" y2="336" stroke="#1d6576"/>
+    <text x="322" y="356" class="cyan small" font-weight="700">◢ TCP CONNECTIONS // ESTABLISHED · 42 sockets</text>
+    <text x="1000" y="356" class="purple small" font-weight="700">◢ LIVE FLOW RADAR · TOP BYTES</text>
+    <g font-size="10.5">
+      <text x="322" y="374" class="white">sample-app.exe</text><text x="500" y="374" class="cyan">192.168.1.20:55812</text><text x="720" y="374" class="yellow">203.0.113.42:443</text><text x="900" y="374" class="green">ESTABLISHED</text>
+      <text x="322" y="392" class="white">browser.exe</text><text x="500" y="392" class="cyan">192.168.1.20:55796</text><text x="720" y="392" class="muted">198.51.100.23:443</text><text x="900" y="392" class="green">ESTABLISHED</text>
+      <text x="1002" y="374" class="green">1</text><text x="1020" y="374" class="white">sample-app.exe</text><text x="1112" y="374" class="cyan">203.0.113.42:443</text><text x="1224" y="374" class="green">↓2.4M ↑106K</text>
+      <text x="1002" y="392" class="cyan">2</text><text x="1020" y="392" class="white">browser.exe</text><text x="1112" y="392" class="cyan">198.51.100.23:443</text><text x="1224" y="392" class="green">↓1.1M ↑71K</text>
+      <text x="1002" y="410" class="yellow">3</text><text x="1020" y="410" class="white">sync.exe</text><text x="1112" y="410" class="cyan">192.0.2.77:8443</text><text x="1224" y="410" class="green">↓380K ↑28K</text>
+    </g>
+  </g>
+
+  <!-- WIRESHARK ADDRESS DETAILS overlay, inside terminal -->
+  <g class="mono">
+    <rect x="310" y="432" width="990" height="204" fill="#020c12" stroke="#1894a8"/>
+    <rect x="310" y="432" width="990" height="2" fill="url(#topline)"/>
+    <text x="322" y="456" class="cyan" font-size="10.5" font-weight="700" letter-spacing="0.9">◈ NETWATCH <tspan class="dimmer">//</tspan> WIRESHARK ADDRESS DETAILS</text>
+    <circle cx="722" cy="451" r="3" fill="#58ffb2" filter="url(#glow)"/>
+    <text x="732" y="455" class="green tiny" font-weight="700">LIVE ENDPOINT</text>
+    <text x="826" y="455" class="dim tiny">WLAN · TSHARK 4.6.10</text>
+    <rect x="1232" y="441" width="60" height="18" rx="2" fill="#0b2e38" stroke="#2b97a8"/>
+    <text x="1262" y="454" class="cyan tiny" text-anchor="middle">WIRESHARK ↗</text>
+
+    <!-- identity: 178px -->
+    <text x="322" y="491" class="white" font-size="19" font-weight="700">203.0.113.42</text>
+    <rect x="467" y="477" width="35" height="13" rx="2" fill="#2a1b10" stroke="#ffa657"/>
+    <text x="484.5" y="486.5" class="orange" font-size="6.7" text-anchor="middle">PUBLIC</text>
+    <text x="322" y="511" class="dim tiny">DNS PTR</text><text x="374" y="511" class="muted small">api.example.com</text>
+    <text x="322" y="527" class="dim tiny">TLS SNI</text><text x="374" y="527" class="muted small">api.example.com</text>
+    <text x="322" y="543" class="dim tiny">OWNER</text><text x="374" y="543" class="yellow small">sample-app.exe</text>
+    <text x="374" y="555" class="dim tiny">2 socks · Established</text>
+    <line x1="504" x2="504" y1="466" y2="622" stroke="#1c5260" stroke-dasharray="2 4"/>
+
+    <!-- counters: 242px -->
+    <text x="514" y="476" class="cyan tiny" font-weight="700">◆ WIRESHARK ENDPOINT COUNTERS</text>
+    <text x="756" y="476" class="dimmer tiny" text-anchor="end">TSHARK</text>
+    <rect x="514" y="484" width="80" height="53" fill="#041c24" stroke="#236776"/><text x="520" y="496" class="cyan tiny">PACKETS</text><text x="520" y="515" class="white" font-size="14" font-weight="700">12,840</text><text x="520" y="528" class="dim tiny">99.5% of capture</text>
+    <rect x="598" y="484" width="80" height="53" fill="#041c24" stroke="#236776"/><text x="604" y="496" class="green tiny">BYTES</text><text x="604" y="515" class="white" font-size="14" font-weight="700">7.31 MB</text><text x="604" y="528" class="dim tiny">97.2% of capture</text>
+    <rect x="682" y="484" width="86" height="53" fill="#041c24" stroke="#236776"/><text x="688" y="496" class="purple tiny">LAST SEEN</text><text x="688" y="515" class="white" font-size="14" font-weight="700">18:30:12</text><text x="688" y="528" class="dim tiny">00:00:09 span</text>
+    <text x="514" y="554" class="green tiny">▼ PEER → LOCAL</text><text x="592" y="554" class="white tiny">5,011 pkts / 2.22 MB</text>
+    <text x="514" y="568" class="cyan tiny">▲ LOCAL → PEER</text><text x="592" y="568" class="white tiny">7,829 pkts / 5.09 MB</text>
+    <line x1="776" x2="776" y1="466" y2="622" stroke="#1c5260" stroke-dasharray="2 4"/>
+
+    <!-- geo: 196px -->
+    <text x="788" y="476" class="cyan tiny" font-weight="700">◆ GEOIP / ASN</text>
+    <text x="966" y="476" class="dimmer tiny" text-anchor="end">MAXMIND</text>
+    <text x="788" y="495" class="dim tiny">COUNTRY</text><text x="788" y="507" class="muted small">Netherlands · NL</text>
+    <text x="878" y="495" class="dim tiny">CITY / REGION</text><text x="878" y="507" class="muted small">Amsterdam</text>
+    <text x="788" y="529" class="dim tiny">ASN</text><text x="788" y="541" class="muted small">AS64500</text>
+    <text x="878" y="529" class="dim tiny">ORGANIZATION</text><text x="878" y="541" class="muted small">ExampleNet B.V.</text>
+    <line x1="992" x2="992" y1="466" y2="622" stroke="#1c5260" stroke-dasharray="2 4"/>
+
+    <!-- services: 298px -->
+    <text x="1004" y="476" class="cyan tiny" font-weight="700">◆ SERVICES · PROTOCOLS · DISPLAY FILTER</text>
+    <text x="1290" y="476" class="dimmer tiny" text-anchor="end">WIRESHARK</text>
+    <circle cx="1008" cy="494" r="3" fill="#58ffb2"/><text x="1016" y="497" class="muted tiny">TLSv1.3 74%</text>
+    <circle cx="1090" cy="494" r="3" fill="#63f1ff"/><text x="1098" y="497" class="muted tiny">TCP 26%</text>
+    <text x="1004" y="517" class="dim tiny">TOP PORTS</text><text x="1052" y="517" class="white tiny">443 HTTPS / TLS ×12,832</text>
+    <line x1="1004" x2="1290" y1="526" y2="526" stroke="#1c5260" stroke-dasharray="2 4"/>
+    <text x="1004" y="544" class="dim tiny">WS FILTER</text>
+    <rect x="1052" y="531" width="146" height="19" rx="1" fill="#082730" stroke="#1c7789"/>
+    <text x="1058" y="544" class="cyan tiny">ip.addr == 203.0.113.42</text>
+    <rect x="1204" y="531" width="36" height="19" rx="2" fill="#0b2e38" stroke="#2b97a8"/><text x="1222" y="544" class="cyan tiny" text-anchor="middle">COPY</text>
+  </g>
+
+  <!-- BOTTOM LEFT: CAPTURE INTELLIGENCE -->
+  <g class="mono">
+    <rect x="20" y="660" width="680" height="222" rx="2" class="panel"/>
+    <rect x="20" y="660" width="680" height="2" fill="url(#topline)"/>
+    <text x="32" y="683" class="cyan sans" font-size="12" font-weight="700" letter-spacing="1.4">◈ NETWATCH <tspan class="dimmer">//</tspan> CAPTURE INTELLIGENCE</text>
+    <circle cx="470" cy="678" r="3" fill="#58ffb2"/><text x="480" y="682" class="green tiny" font-weight="700">LIVE CAPTURE</text><text x="548" y="682" class="dim tiny">WLAN · TSHARK 4.6.10 · 18:30:12</text>
+    <g>
+      <rect x="32" y="694" width="154" height="45" fill="#041c24" stroke="#236776"/><rect x="32" y="694" width="2" height="45" fill="#63f1ff"/><text x="42" y="705" class="cyan tiny">CAPTURED FRAMES</text><text x="42" y="723" class="white value">12,904</text><text x="42" y="734" class="dim tiny">186.4 pkt/s now</text>
+      <rect x="194" y="694" width="154" height="45" fill="#041c24" stroke="#236776"/><rect x="194" y="694" width="2" height="45" fill="#58ffb2"/><text x="204" y="705" class="green tiny">CAPTURE VOLUME</text><text x="204" y="723" class="white value">7.52 MB</text><text x="204" y="734" class="green tiny">▼ 2.31 MB</text><text x="270" y="734" class="cyan tiny">▲ 5.21 MB</text>
+      <rect x="356" y="694" width="154" height="45" fill="#041c24" stroke="#236776"/><rect x="356" y="694" width="2" height="45" fill="#b69cff"/><text x="366" y="705" class="purple tiny">SESSION TIME</text><text x="366" y="723" class="white value">00:01:20</text><text x="366" y="734" class="dim tiny">192.168.1.20 · TS 4.6.10</text>
+      <rect x="518" y="694" width="170" height="45" fill="#041c24" stroke="#236776"/><rect x="518" y="694" width="2" height="45" fill="#ffd166"/><text x="528" y="705" class="yellow tiny">LIVE THROUGHPUT</text><text x="528" y="723" class="white value">54.3 KB/s</text><text x="528" y="734" class="green tiny">▼ 48.2 KB/s</text><text x="594" y="734" class="cyan tiny">▲ 6.1 KB/s</text>
+    </g>
+    <text x="32" y="760" class="cyan tiny" font-weight="700">◆ TRAFFIC MIX</text><text x="215" y="760" class="dimmer tiny">BY BYTES</text>
+    <g font-size="9">
+      <text x="32" y="781" class="white">TLSv1.3</text><rect x="90" y="774" width="110" height="5" rx="1" fill="#10313b"/><rect x="90" y="774" width="80" height="5" rx="1" fill="#58ffb2"/><text x="213" y="781" class="muted" text-anchor="end">73%</text>
+      <text x="32" y="798" class="white">TCP</text><rect x="90" y="791" width="110" height="5" rx="1" fill="#10313b"/><rect x="90" y="791" width="29" height="5" rx="1" fill="#63f1ff"/><text x="213" y="798" class="muted" text-anchor="end">26%</text>
+      <text x="32" y="815" class="white">DNS</text><rect x="90" y="808" width="110" height="5" rx="1" fill="#10313b"/><rect x="90" y="808" width="4" height="5" rx="1" fill="#b69cff"/><text x="213" y="815" class="muted" text-anchor="end">1%</text>
+      <text x="32" y="832" class="white">UDP</text><rect x="90" y="825" width="110" height="5" rx="1" fill="#10313b"/><rect x="90" y="825" width="3" height="5" rx="1" fill="#69afff"/><text x="213" y="832" class="muted" text-anchor="end">&lt;1%</text>
+    </g>
+    <line x1="235" x2="235" y1="752" y2="861" stroke="#1c5260" stroke-dasharray="2 4"/>
+    <text x="246" y="760" class="cyan tiny" font-weight="700">◆ TOP CONVERSATIONS</text><text x="404" y="760" class="dimmer tiny">BY VOLUME</text>
+    <g font-size="9">
+      <text x="246" y="779" class="cyan">01</text><text x="266" y="779" class="white">sample-app.exe</text><text x="398" y="779" class="green" text-anchor="end">2.51 MB</text>
+      <text x="266" y="791" class="dim" font-size="8">TCP 55812 → 203.0.113.42:443</text>
+      <rect x="266" y="796" width="175" height="3" fill="#0b2b35"/><rect x="266" y="796" width="175" height="3" fill="url(#bar)"/>
+      <text x="246" y="815" class="cyan">02</text><text x="266" y="815" class="white">browser.exe</text><text x="398" y="815" class="green" text-anchor="end">1.18 MB</text>
+      <text x="266" y="827" class="dim" font-size="8">TCP 55796 → 198.51.100.23:443</text>
+      <rect x="266" y="832" width="175" height="3" fill="#0b2b35"/><rect x="266" y="832" width="82" height="3" fill="url(#bar)"/>
+      <text x="246" y="851" class="cyan">03</text><text x="266" y="851" class="white">sync.exe</text><text x="398" y="851" class="green" text-anchor="end">408 KB</text>
+      <text x="266" y="863" class="dim" font-size="8">TCP 55820 → 192.0.2.77:8443</text>
+    </g>
+    <line x1="414" x2="414" y1="752" y2="861" stroke="#1c5260" stroke-dasharray="2 4"/>
+    <text x="425" y="760" class="cyan tiny" font-weight="700">◆ PACKET SIGNALS</text>
+    <g font-size="9">
+      <rect x="425" y="769" width="105" height="27" fill="#041c24" stroke="#236776"/><text x="432" y="779" class="purple tiny">DNS QUERIES</text><text x="432" y="792" class="white" font-size="14" font-weight="700">18</text>
+      <rect x="537" y="769" width="105" height="27" fill="#041c24" stroke="#236776"/><text x="544" y="779" class="green tiny">TLS HELLOS</text><text x="544" y="792" class="white" font-size="14" font-weight="700">8</text>
+      <rect x="425" y="801" width="105" height="27" fill="#041c24" stroke="#236776"/><text x="432" y="811" class="red tiny">TCP RESETS</text><text x="432" y="824" class="white" font-size="14" font-weight="700">2</text>
+      <rect x="537" y="801" width="105" height="27" fill="#041c24" stroke="#236776"/><text x="544" y="811" class="yellow tiny">RETRANSMITS</text><text x="544" y="824" class="white" font-size="14" font-weight="700">4</text>
+    </g>
+    <text x="32" y="876" class="yellow tiny" font-weight="700">◈ QUICK READ</text><text x="118" y="876" class="dim tiny">TLSv1.3 carries 73% of captured bytes · busiest sample-app.exe → 203.0.113.42 (2.51 MB) · 6 reTX</text>
+  </g>
+
+  <!-- BOTTOM RIGHT: IP INTELLIGENCE DECK -->
+  <g class="mono">
+    <rect x="708" y="660" width="872" height="222" rx="2" class="panel"/>
+    <rect x="708" y="660" width="872" height="2" fill="url(#topline)"/>
+    <text x="720" y="683" class="cyan sans" font-size="12" font-weight="700" letter-spacing="1.4">◈ NETWATCH <tspan class="dimmer">//</tspan> IP INTELLIGENCE DECK</text>
+    <circle cx="1400" cy="678" r="3" fill="#58ffb2"/><text x="1410" y="682" class="green tiny" font-weight="700">LIVE TELEMETRY</text><text x="1495" y="682" class="dim tiny">WLAN · 18:30:12</text>
+    <text x="720" y="704" class="cyan tiny" font-weight="700">ACTIVE ENDPOINTS</text><text x="862" y="704" class="dim tiny">46</text>
+    <line x1="900" x2="900" y1="692" y2="868" stroke="#1c5260" stroke-dasharray="2 4"/>
+    <g font-size="10">
+      <rect x="720" y="710" width="170" height="32" fill="#082b36" stroke="#2b97a8"/><text x="728" y="723" class="white">203.0.113.42</text><text x="728" y="736" class="dim tiny">sample-app.exe · 2 socks</text><text x="880" y="723" class="green tiny" text-anchor="end">↓24.6 KB/s</text>
+      <rect x="720" y="747" width="170" height="32" fill="#03151d" stroke="#1c5260"/><text x="728" y="760" class="muted">198.51.100.23</text><text x="728" y="773" class="dim tiny">browser.exe · 1 sock</text><text x="880" y="760" class="green tiny" text-anchor="end">↓11.8 KB/s</text>
+      <rect x="720" y="784" width="170" height="32" fill="#03151d" stroke="#1c5260"/><text x="728" y="797" class="muted">192.0.2.77</text><text x="728" y="810" class="dim tiny">sync.exe · 1 sock</text><text x="880" y="797" class="green tiny" text-anchor="end">↓3.4 KB/s</text>
+      <rect x="720" y="821" width="170" height="32" fill="#03151d" stroke="#1c5260"/><text x="728" y="834" class="muted">192.168.1.1</text><text x="728" y="847" class="dim tiny">router · 1 sock</text><text x="880" y="834" class="green tiny" text-anchor="end">↓0.8 KB/s</text>
+    </g>
+    <text x="924" y="703" class="cyan tiny" font-weight="700">◆ TARGET LOCKED</text><text x="1042" y="703" class="orange tiny">PUBLIC INTERNET</text>
+    <text x="924" y="737" class="white" font-size="28" font-weight="700">203.0.113.42</text>
+    <text x="924" y="756" class="dim tiny">owner sample-app.exe · 1 active socket · Established</text>
+    <rect x="924" y="772" width="116" height="57" fill="#041c24" stroke="#236776"/><text x="932" y="785" class="green tiny">◢ RECEIVED</text><text x="932" y="805" class="white value">2.24 MB</text><text x="932" y="819" class="dim tiny">5,034 frames</text>
+    <rect x="1050" y="772" width="120" height="57" fill="#041c24" stroke="#236776"/><text x="1058" y="785" class="cyan tiny">▲ TRANSMITTED</text><text x="1058" y="805" class="white value">116 KB</text><text x="1058" y="819" class="dim tiny">7,806 frames</text>
+    <rect x="1180" y="772" width="120" height="57" fill="#041c24" stroke="#236776"/><text x="1188" y="785" class="yellow tiny">◆ FRAMES</text><text x="1188" y="805" class="white value">12,840</text><text x="1188" y="819" class="dim tiny">99.5% of capture</text>
+    <text x="924" y="849" class="dim tiny">PROTOCOL SIGNATURE</text>
+    <text x="924" y="865" class="green tiny">TLSv1.3 74%</text><rect x="1004" y="860" width="140" height="4" fill="#0b2b35"/><rect x="1004" y="860" width="104" height="4" fill="#58ffb2"/>
+    <text x="924" y="879" class="cyan tiny">TCP 26%</text><rect x="1004" y="874" width="140" height="4" fill="#0b2b35"/><rect x="1004" y="874" width="42" height="4" fill="#63f1ff"/>
+    <text x="1415" y="790" class="dim tiny">REMOTE SERVICES</text><text x="1415" y="809" class="white small">443  HTTPS / TLS</text><text x="1415" y="826" class="dim small">x12,832 frames</text>
+    <rect x="1490" y="852" width="76" height="20" rx="2" fill="#082730" stroke="#2b97a8"/><text x="1528" y="866" class="cyan tiny" text-anchor="middle">WIRESHARK ↗</text>
+  </g>
+
+  <text x="20" y="896" class="mono dim" font-size="8.5" opacity="0.6">Synthetic illustration — all addresses use RFC 5737 / RFC 1918 documentation ranges; no live user traffic or personal data is shown.</text>
+</svg>

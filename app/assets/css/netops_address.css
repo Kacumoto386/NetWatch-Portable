@@ -1,0 +1,648 @@
+/* Wireshark-style address details docked in the unused lower rows of MAIN. */
+#terminal0 > .nwa-panel {
+    --nwa-cyan: #63f1ff;
+    --nwa-cyan-bright: #c5fbff;
+    --nwa-teal: #48c9d8;
+    --nwa-text: #c6e5ea;
+    --nwa-dim: #679ca8;
+    --nwa-dimmer: #315c68;
+    --nwa-green: #58ffb2;
+    --nwa-yellow: #ffd166;
+    --nwa-orange: #ffa657;
+    --nwa-red: #ff6584;
+    --nwa-purple: #b69cff;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    min-height: 106px;
+    overflow: hidden;
+    white-space: normal;
+    text-align: left;
+    letter-spacing: 0;
+    cursor: default;
+    pointer-events: auto;
+    color: var(--nwa-text);
+    font-family: "Fira Mono", "Cascadia Mono", Consolas, monospace;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.25;
+    background-color: rgba(2, 12, 18, 0.972);
+    background-image:
+        linear-gradient(rgba(99, 241, 255, 0.027) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 241, 255, 0.027) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(6, 30, 39, 0.86) 0%, rgba(2, 11, 17, 0.975) 52%, rgba(2, 8, 13, 0.986) 100%);
+    background-size: 23px 23px, 23px 23px, 100% 100%;
+    border-top: 1px solid rgba(99, 241, 255, 0.44);
+    box-shadow:
+        0 -10px 24px rgba(0, 0, 0, 0.36),
+        inset 0 0 30px rgba(18, 184, 210, 0.045),
+        inset 0 1px 0 rgba(170, 249, 255, 0.10);
+}
+
+#terminal0 > .nwa-panel.nwa-hidden {
+    display: none;
+}
+
+#terminal0 > .nwa-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, #70f5ff 0%, rgba(99, 241, 255, 0.22) 17%, rgba(99, 241, 255, 0.06) 76%, rgba(99, 241, 255, 0.75) 100%);
+    box-shadow: 0 0 8px rgba(99, 241, 255, 0.30);
+}
+
+#terminal0 > .nwa-panel::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    border-right: 2px solid rgba(99, 241, 255, 0.68);
+    border-bottom: 2px solid rgba(99, 241, 255, 0.68);
+    pointer-events: none;
+}
+
+#terminal0 > .nwa-panel *,
+#terminal0 > .nwa-panel *::before,
+#terminal0 > .nwa-panel *::after {
+    box-sizing: border-box;
+}
+
+#terminal0 > .nwa-panel button {
+    font: inherit;
+}
+
+/* Header */
+#terminal0 > .nwa-panel .nwa-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 24px;
+    padding: 0 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(99, 241, 255, 0.19);
+}
+
+#terminal0 > .nwa-panel .nwa-brand,
+#terminal0 > .nwa-panel .nwa-head-right {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+#terminal0 > .nwa-panel .nwa-brand {
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    letter-spacing: 0.10em;
+}
+
+#terminal0 > .nwa-panel .nwa-brand-mark {
+    margin-right: 6px;
+    color: var(--nwa-cyan);
+    font-size: 13px;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(99, 241, 255, 0.72);
+}
+
+#terminal0 > .nwa-panel .nwa-brand-title {
+    color: #e5fcff;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(99, 241, 255, 0.3);
+}
+
+#terminal0 > .nwa-panel .nwa-brand-sep {
+    padding: 0 6px;
+    color: var(--nwa-dimmer);
+    font-family: "Fira Mono", Consolas, monospace;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+#terminal0 > .nwa-panel .nwa-brand-sub {
+    color: #8dd4df;
+    font-size: 9.2px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#terminal0 > .nwa-panel .nwa-head-right {
+    flex-shrink: 0;
+    margin-left: 12px;
+    font-size: 8.8px;
+    letter-spacing: 0.06em;
+}
+
+#terminal0 > .nwa-panel .nwa-live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--nwa-green);
+    box-shadow: 0 0 8px rgba(88, 255, 178, 0.8);
+    animation: nwaPulse 1.9s ease-in-out infinite;
+    flex: 0 0 auto;
+}
+
+#terminal0 > .nwa-panel .nwa-live-text {
+    color: var(--nwa-green);
+    font-weight: 700;
+}
+
+#terminal0 > .nwa-panel .nwa-divider {
+    margin: 0 7px;
+    color: var(--nwa-dimmer);
+    font-size: 7px;
+}
+
+#terminal0 > .nwa-panel .nwa-meta {
+    color: var(--nwa-dim);
+    font-weight: 400;
+}
+
+#terminal0 > .nwa-panel .nwa-open-btn,
+#terminal0 > .nwa-panel .nwa-copy-btn {
+    height: 18px;
+    padding: 0 7px;
+    outline: none;
+    cursor: pointer;
+    color: var(--nwa-cyan-bright);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 7.4px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+    border: 1px solid rgba(99, 241, 255, 0.40);
+    border-radius: 2px;
+    background: rgba(99, 241, 255, 0.07);
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#terminal0 > .nwa-panel .nwa-open-btn {
+    margin-left: 10px;
+}
+
+#terminal0 > .nwa-panel .nwa-open-btn:hover,
+#terminal0 > .nwa-panel .nwa-copy-btn:hover {
+    color: #021016;
+    background: var(--nwa-cyan);
+    border-color: var(--nwa-cyan);
+    box-shadow: 0 0 9px rgba(99, 241, 255, 0.35);
+}
+
+#terminal0 > .nwa-panel .nwa-open-btn:active,
+#terminal0 > .nwa-panel .nwa-copy-btn:active {
+    transform: translateY(0.5px);
+}
+
+/* Four compact columns */
+#terminal0 > .nwa-panel .nwa-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.45fr 1.85fr 1.65fr 2.15fr;
+    gap: 11px;
+    padding: 5px 12px 6px 12px;
+    overflow: hidden;
+}
+
+#terminal0 > .nwa-panel .nwa-col {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#terminal0 > .nwa-panel .nwa-col + .nwa-col {
+    padding-left: 10px;
+    border-left: 1px dashed rgba(99, 241, 255, 0.13);
+}
+
+#terminal0 > .nwa-panel .nwa-col-title {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 13px;
+    margin-bottom: 2px;
+    color: var(--nwa-cyan);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 7.7px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-col-title::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    transform: rotate(45deg);
+    background: rgba(99, 241, 255, 0.70);
+    flex: 0 0 auto;
+}
+
+#terminal0 > .nwa-panel .nwa-col-title em {
+    margin-left: auto;
+    color: var(--nwa-dim);
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 6.6px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.08em;
+}
+
+/* Identity: address, DNS PTR, SNI, owner */
+#terminal0 > .nwa-panel .nwa-ident {
+    justify-content: flex-start;
+}
+
+#terminal0 > .nwa-panel .nwa-ident-top {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-ident-ip {
+    min-width: 0;
+    max-width: 238px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #f1fdff;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+    text-shadow: 0 0 12px rgba(99, 241, 255, 0.35), 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+#terminal0 > .nwa-panel .nwa-scope {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: 13px;
+    padding: 0 4px;
+    color: var(--nwa-dim);
+    font-size: 7.1px;
+    font-weight: 700;
+    line-height: 11px;
+    letter-spacing: 0.10em;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    background: rgba(99, 241, 255, 0.045);
+}
+
+#terminal0 > .nwa-panel .nwa-scope-public { color: var(--nwa-orange); background: rgba(255, 166, 87, 0.07); }
+#terminal0 > .nwa-panel .nwa-scope-private { color: var(--nwa-green); background: rgba(88, 255, 178, 0.065); }
+#terminal0 > .nwa-panel .nwa-scope-carrier { color: var(--nwa-purple); background: rgba(182, 156, 255, 0.07); }
+#terminal0 > .nwa-panel .nwa-scope-local { color: var(--nwa-dim); background: rgba(103, 156, 168, 0.07); }
+
+#terminal0 > .nwa-panel .nwa-kv {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    height: 15px;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-k {
+    flex: 0 0 53px;
+    color: var(--nwa-dim);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 7.2px;
+    font-weight: 700;
+    letter-spacing: 0.105em;
+}
+
+#terminal0 > .nwa-panel .nwa-v {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #a8d8df;
+    font-size: 9px;
+    line-height: 14px;
+    letter-spacing: 0.005em;
+}
+
+#terminal0 > .nwa-panel .nwa-owner {
+    color: #ffe3a1;
+    font-weight: 700;
+}
+
+#terminal0 > .nwa-panel .nwa-owner-meta {
+    margin-left: 4px;
+    color: var(--nwa-dim);
+    font-size: 7.6px;
+    font-style: normal;
+}
+
+/* Wireshark endpoint counters */
+#terminal0 > .nwa-panel .nwa-stat-row {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    height: 44px;
+}
+
+#terminal0 > .nwa-panel .nwa-stat {
+    --nwa-stat: #63f1ff;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2px 6px 2px 8px;
+    overflow: hidden;
+    background: rgba(99, 241, 255, 0.028);
+    border: 1px solid rgba(99, 241, 255, 0.12);
+    border-left: 2px solid var(--nwa-stat);
+    box-shadow: inset 8px 0 12px -11px var(--nwa-stat);
+}
+
+#terminal0 > .nwa-panel .nwa-stat-packets { --nwa-stat: #63f1ff; }
+#terminal0 > .nwa-panel .nwa-stat-bytes { --nwa-stat: #58ffb2; }
+#terminal0 > .nwa-panel .nwa-stat-seen { --nwa-stat: #b69cff; }
+
+#terminal0 > .nwa-panel .nwa-stat-label {
+    display: block;
+    color: var(--nwa-stat);
+    opacity: 0.88;
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 6.8px;
+    font-weight: 700;
+    line-height: 10px;
+    letter-spacing: 0.115em;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-stat-value {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #eefeff;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 17px;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px rgba(99, 241, 255, 0.16);
+}
+
+#terminal0 > .nwa-panel .nwa-stat-sub {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--nwa-dim);
+    font-size: 7.4px;
+    font-style: normal;
+    line-height: 10px;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#terminal0 > .nwa-panel .nwa-dir-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    height: 19px;
+    margin-top: 1px;
+    padding-top: 2px;
+    overflow: hidden;
+    border-top: 1px dashed rgba(99, 241, 255, 0.14);
+    color: var(--nwa-dim);
+    font-size: 8.1px;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-dir {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-dir b {
+    color: #d6f7fb;
+    font-weight: 700;
+}
+
+#terminal0 > .nwa-panel .nwa-dir i {
+    margin-right: 3px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+#terminal0 > .nwa-panel .nwa-dir-in i { color: var(--nwa-green); }
+#terminal0 > .nwa-panel .nwa-dir-out i { color: var(--nwa-cyan); }
+
+/* GeoIP / ASN */
+#terminal0 > .nwa-panel .nwa-geo-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 34px;
+    gap: 4px 12px;
+    align-content: start;
+    overflow: hidden;
+}
+
+#terminal0 > .nwa-panel .nwa-geo-cell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1px 0 1px 6px;
+    overflow: hidden;
+    border-left: 1px solid rgba(99, 241, 255, 0.16);
+    background: linear-gradient(90deg, rgba(99, 241, 255, 0.026), rgba(99, 241, 255, 0) 80%);
+}
+
+#terminal0 > .nwa-panel .nwa-geo-cell span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--nwa-dim);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 6.7px;
+    font-weight: 700;
+    line-height: 10px;
+    letter-spacing: 0.105em;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-geo-cell b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #d9f7fb;
+    font-family: var(--font_main_light, "United Sans Light"), "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 13px;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+
+/* Protocols, ports, display filter */
+#terminal0 > .nwa-panel .nwa-proto-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 21px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-proto-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 8.8px;
+}
+
+#terminal0 > .nwa-panel .nwa-proto-chip i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+#terminal0 > .nwa-panel .nwa-proto-chip b {
+    color: #dff9fd;
+    font-weight: 700;
+}
+
+#terminal0 > .nwa-panel .nwa-proto-chip em {
+    color: var(--nwa-dim);
+    font-size: 8.1px;
+    font-style: normal;
+}
+
+#terminal0 > .nwa-panel .nwa-port-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 19px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 8.2px;
+}
+
+#terminal0 > .nwa-panel .nwa-port {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: #8fcbd5;
+}
+
+#terminal0 > .nwa-panel .nwa-port b {
+    color: #e3fbff;
+    font-size: 9.2px;
+    font-weight: 700;
+}
+
+#terminal0 > .nwa-panel .nwa-port span {
+    color: #8fcbd5;
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.025em;
+}
+
+#terminal0 > .nwa-panel .nwa-port i {
+    color: var(--nwa-yellow);
+    font-size: 7.8px;
+    font-style: normal;
+}
+
+#terminal0 > .nwa-panel .nwa-filter-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    margin-top: 2px;
+    padding-top: 2px;
+    overflow: hidden;
+    border-top: 1px dashed rgba(99, 241, 255, 0.14);
+    white-space: nowrap;
+}
+
+#terminal0 > .nwa-panel .nwa-filter {
+    min-width: 0;
+    height: 17px;
+    padding: 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #bff9ff;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 8.9px;
+    line-height: 15px;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+    background: rgba(99, 241, 255, 0.06);
+    border: 1px solid rgba(99, 241, 255, 0.18);
+    border-radius: 1px;
+}
+
+#terminal0 > .nwa-panel .nwa-copy-btn {
+    flex: 0 0 auto;
+    height: 17px;
+    padding: 0 6px;
+    font-size: 7px;
+    line-height: 15px;
+}
+
+#terminal0 > .nwa-panel .nwa-muted {
+    color: var(--nwa-dimmer);
+    font-size: 8.3px;
+}
+
+@keyframes nwaPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.38; }
+}
+
+@media (max-width: 1700px) {
+    #terminal0 > .nwa-panel .nwa-brand-sub { display: none; }
+    #terminal0 > .nwa-panel .nwa-meta { display: none; }
+    #terminal0 > .nwa-panel .nwa-divider { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #terminal0 > .nwa-panel,
+    #terminal0 > .nwa-panel * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

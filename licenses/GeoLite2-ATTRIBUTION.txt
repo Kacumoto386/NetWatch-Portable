@@ -1,0 +1,14 @@
+GeoLite2 attribution (MaxMind requirement)
+==========================================
+
+This product includes GeoLite2 data created by MaxMind, available from
+https://www.maxmind.com.
+
+Included databases in this release:
+- GeoLite2-City.mmdb
+- GeoLite2-ASN.mmdb
+- GeoLite2-Country.mmdb
+
+These databases are unmodified copies of MaxMind GeoLite2 databases.
+Use is governed by the GeoLite2 End User License Agreement (GeoLite2-EULA.txt)
+and Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0.txt).

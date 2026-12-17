@@ -1,0 +1,997 @@
+/* NetWatch IP Intelligence deck - replaces the unused on-screen keyboard. */
+section#keyboard {
+    display: none !important;
+}
+
+#netops_panel {
+    --nw-cyan: #63f1ff;
+    --nw-cyan-bright: #c5fbff;
+    --nw-teal: #48c9d8;
+    --nw-text: #c6e5ea;
+    --nw-dim: #679ca8;
+    --nw-dimmer: #315c68;
+    --nw-green: #58ffb2;
+    --nw-yellow: #ffd166;
+    --nw-orange: #ffa657;
+    --nw-red: #ff6584;
+    --nw-magenta: #e086ff;
+    --nw-purple: #b69cff;
+    --nw-line: rgba(99, 241, 255, 0.24);
+    position: relative;
+    top: -0.925vh;
+    width: 55.5vw;
+    height: 30vh;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    color: var(--nw-text);
+    font-family: "Fira Mono", "Cascadia Mono", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: left;
+    letter-spacing: 0;
+    cursor: default;
+    z-index: 2;
+}
+
+#netops_panel.nw-ready {
+    opacity: 1;
+}
+
+#netops_panel *,
+#netops_panel *::before,
+#netops_panel *::after {
+    box-sizing: border-box;
+}
+
+#netops_panel button {
+    font: inherit;
+}
+
+#netops_panel .nw-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 8px 13px 8px 14px;
+    overflow: hidden;
+    background-color: rgba(2, 12, 18, 0.965);
+    background-image:
+        linear-gradient(rgba(99, 241, 255, 0.027) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 241, 255, 0.027) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(6, 30, 39, 0.84) 0%, rgba(2, 11, 17, 0.97) 52%, rgba(2, 8, 13, 0.985) 100%);
+    background-size: 23px 23px, 23px 23px, 100% 100%;
+    border: 1px solid rgba(99, 241, 255, 0.30);
+    border-left: 2px solid rgba(99, 241, 255, 0.68);
+    box-shadow:
+        inset 0 0 32px rgba(18, 184, 210, 0.055),
+        inset 0 1px 0 rgba(170, 249, 255, 0.11);
+}
+
+#netops_panel .nw-shell::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, #70f5ff 0%, rgba(99, 241, 255, 0.22) 17%, rgba(99, 241, 255, 0.06) 76%, rgba(99, 241, 255, 0.75) 100%);
+    box-shadow: 0 0 8px rgba(99, 241, 255, 0.32);
+}
+
+#netops_panel .nw-shell::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 17px;
+    height: 17px;
+    border-right: 2px solid rgba(99, 241, 255, 0.75);
+    border-bottom: 2px solid rgba(99, 241, 255, 0.75);
+    pointer-events: none;
+}
+
+#netops_panel .nw-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 25px;
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(99, 241, 255, 0.19);
+    white-space: nowrap;
+}
+
+#netops_panel .nw-brand,
+#netops_panel .nw-head-right {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+#netops_panel .nw-brand {
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    letter-spacing: 0.105em;
+}
+
+#netops_panel .nw-brand-mark {
+    color: var(--nw-cyan);
+    font-size: 14px;
+    line-height: 1;
+    margin-right: 6px;
+    text-shadow: 0 0 8px rgba(99, 241, 255, 0.72);
+}
+
+#netops_panel .nw-brand-title {
+    color: #e5fcff;
+    font-size: 13px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(99, 241, 255, 0.3);
+}
+
+#netops_panel .nw-brand-sep {
+    color: var(--nw-dimmer);
+    padding: 0 6px;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+#netops_panel .nw-brand-sub {
+    color: var(--nw-cyan-soft, #8dd4df);
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: 0.145em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-head-right {
+    margin-left: 12px;
+    flex-shrink: 0;
+    font-size: 9.5px;
+    letter-spacing: 0.075em;
+}
+
+#netops_panel .nw-telemetry-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--nw-dim);
+    box-shadow: 0 0 0 transparent;
+    flex: 0 0 auto;
+}
+
+#netops_panel .nw-shell[data-nw-state="online"] .nw-telemetry-dot {
+    background: var(--nw-green);
+    box-shadow: 0 0 8px rgba(88, 255, 178, 0.8);
+    animation: nwPulse 1.9s ease-in-out infinite;
+}
+
+#netops_panel .nw-telemetry-text {
+    color: var(--nw-dim);
+    font-weight: 700;
+}
+
+#netops_panel .nw-shell[data-nw-state="online"] .nw-telemetry-text {
+    color: var(--nw-green);
+}
+
+#netops_panel .nw-telemetry-divider {
+    color: var(--nw-dimmer);
+    margin: 0 7px;
+    font-size: 7px;
+}
+
+#netops_panel .nw-telemetry-meta {
+    color: var(--nw-dim);
+    font-weight: 400;
+}
+
+#netops_panel .nw-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+#netops_panel .nw-list-pane {
+    flex: 0 0 31.2%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-right: 9px;
+    border-right: 1px solid rgba(99, 241, 255, 0.14);
+}
+
+#netops_panel .nw-pane-title {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 18px;
+    margin-bottom: 3px;
+    color: var(--nw-cyan);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+}
+
+#netops_panel .nw-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 15px;
+    padding: 0 5px;
+    color: var(--nw-cyan-bright);
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(99, 241, 255, 0.28);
+    border-radius: 2px;
+    background: rgba(99, 241, 255, 0.085);
+}
+
+#netops_panel .nw-endpoint-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 3px;
+}
+
+#netops_panel .nw-endpoint-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+#netops_panel .nw-endpoint-list::-webkit-scrollbar-track {
+    background: rgba(99, 241, 255, 0.04);
+}
+
+#netops_panel .nw-endpoint-list::-webkit-scrollbar-thumb {
+    background: rgba(99, 241, 255, 0.36);
+    border-radius: 2px;
+}
+
+#netops_panel .nw-host {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 7px;
+    height: 30px;
+    margin-bottom: 2px;
+    padding: 2px 6px 2px 6px;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid rgba(99, 241, 255, 0.075);
+    border-left: 2px solid rgba(99, 241, 255, 0.22);
+    background: rgba(99, 241, 255, 0.022);
+    transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+#netops_panel .nw-host:hover {
+    background: rgba(99, 241, 255, 0.075);
+    border-color: rgba(99, 241, 255, 0.24);
+    border-left-color: rgba(99, 241, 255, 0.66);
+}
+
+#netops_panel .nw-host.selected {
+    background: linear-gradient(90deg, rgba(99, 241, 255, 0.20) 0%, rgba(99, 241, 255, 0.075) 58%, rgba(99, 241, 255, 0.018) 100%);
+    border-color: rgba(99, 241, 255, 0.42);
+    border-left-color: #73f6ff;
+    box-shadow: inset 0 0 14px rgba(99, 241, 255, 0.085), 0 0 10px rgba(0, 0, 0, 0.16);
+}
+
+#netops_panel .nw-host.selected::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--nw-cyan);
+    box-shadow: 0 0 7px rgba(99, 241, 255, 0.72);
+}
+
+#netops_panel .nw-host-pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(99, 241, 255, 0.45);
+    box-shadow: 0 0 0 transparent;
+}
+
+#netops_panel .nw-host-pip.is-hot {
+    background: var(--nw-green);
+    box-shadow: 0 0 7px rgba(88, 255, 178, 0.75);
+}
+
+#netops_panel .nw-host.selected .nw-host-pip {
+    background: var(--nw-cyan);
+    box-shadow: 0 0 8px rgba(99, 241, 255, 0.9);
+}
+
+#netops_panel .nw-host-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+}
+
+#netops_panel .nw-host-ip {
+    color: #dff9fd;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-host.selected .nw-host-ip {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(99, 241, 255, 0.5);
+}
+
+#netops_panel .nw-host-proc {
+    color: var(--nw-dim);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8.8px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.045em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-host.selected .nw-host-proc {
+    color: #8cd0db;
+}
+
+#netops_panel .nw-host-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
+    white-space: nowrap;
+    line-height: 1.1;
+}
+
+#netops_panel .nw-host-rate {
+    color: var(--nw-green);
+    font-size: 9.3px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+}
+
+#netops_panel .nw-host-rate.is-idle {
+    color: var(--nw-dim);
+    font-weight: 400;
+}
+
+#netops_panel .nw-host-sock {
+    color: var(--nw-dim);
+    font-size: 8.2px;
+    letter-spacing: 0.035em;
+}
+
+#netops_panel .nw-host-sock.is-hot {
+    color: var(--nw-yellow);
+}
+
+#netops_panel .nw-list-placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--nw-dim);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+#netops_panel .nw-skeleton-row {
+    width: 100%;
+    height: 30px;
+    border: 1px solid rgba(99, 241, 255, 0.07);
+    border-left: 2px solid rgba(99, 241, 255, 0.15);
+    background: linear-gradient(90deg, rgba(99, 241, 255, 0.045), rgba(99, 241, 255, 0.008));
+}
+
+#netops_panel .nw-detail-pane {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#netops_panel .nw-detail-inner {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1px 2px 0 1px;
+}
+
+#netops_panel .nw-target-head {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 46px;
+}
+
+#netops_panel .nw-target-id {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+#netops_panel .nw-target-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 14px;
+    white-space: nowrap;
+}
+
+#netops_panel .nw-target-kicker {
+    color: var(--nw-cyan);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+#netops_panel .nw-scope {
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 5px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    line-height: 1;
+}
+
+#netops_panel .nw-scope.scope-public {
+    color: var(--nw-orange);
+    background: rgba(255, 166, 87, 0.07);
+}
+
+#netops_panel .nw-scope.scope-private {
+    color: var(--nw-green);
+    background: rgba(88, 255, 178, 0.065);
+}
+
+#netops_panel .nw-scope.scope-carrier {
+    color: var(--nw-purple);
+    background: rgba(182, 156, 255, 0.07);
+}
+
+#netops_panel .nw-scope.scope-local {
+    color: var(--nw-dim);
+    background: rgba(103, 156, 168, 0.07);
+}
+
+#netops_panel .nw-target-ip {
+    margin-top: 1px;
+    color: #f1fdff;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: 0.015em;
+    text-shadow: 0 0 13px rgba(99, 241, 255, 0.40), 0 0 2px rgba(255, 255, 255, 0.38);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-ptr-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 12px;
+    margin-top: 1px;
+    color: var(--nw-dim);
+    font-size: 8.8px;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-ptr-label {
+    color: var(--nw-dimmer);
+    letter-spacing: 0.11em;
+    flex: 0 0 auto;
+}
+
+#netops_panel .nw-ptr-name {
+    color: #91d7e0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-target-side {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-top: 2px;
+    gap: 2px;
+}
+
+#netops_panel .nw-live-rates {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 15px;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+#netops_panel .nw-live-down { color: var(--nw-green); }
+#netops_panel .nw-live-up { color: var(--nw-cyan); }
+
+#netops_panel .nw-spark {
+    width: 148px;
+    height: 25px;
+    overflow: visible;
+}
+
+#netops_panel .nw-spark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#netops_panel .nw-spark polyline {
+    fill: none;
+    stroke: var(--nw-cyan);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px rgba(99, 241, 255, 0.65));
+}
+
+#netops_panel .nw-spark polygon {
+    fill: rgba(99, 241, 255, 0.10);
+}
+
+#netops_panel .nw-spark line {
+    stroke: rgba(99, 241, 255, 0.13);
+    stroke-width: 0.6;
+    stroke-dasharray: 1.5 2.5;
+}
+
+#netops_panel .nw-entity-row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 19px;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#netops_panel .nw-mini-label {
+    color: var(--nw-dim);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-right: 2px;
+    flex: 0 0 auto;
+}
+
+#netops_panel .nw-chip {
+    display: inline-flex;
+    align-items: center;
+    max-width: 172px;
+    height: 17px;
+    padding: 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 9.4px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    border-radius: 2px;
+}
+
+#netops_panel .nw-chip-process {
+    color: #ffe3a1;
+    border: 1px solid rgba(255, 209, 102, 0.30);
+    background: rgba(255, 209, 102, 0.07);
+}
+
+#netops_panel .nw-chip-more {
+    color: var(--nw-dim);
+    border: 1px solid rgba(99, 241, 255, 0.14);
+    background: rgba(99, 241, 255, 0.035);
+}
+
+#netops_panel .nw-chip-none {
+    color: var(--nw-dim);
+    font-weight: 400;
+    padding-left: 0;
+}
+
+#netops_panel .nw-metrics {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 4px;
+}
+
+#netops_panel .nw-metric {
+    --nw-edge: rgba(88, 255, 178, 0.72);
+    position: relative;
+    min-width: 0;
+    height: 41px;
+    padding: 4px 8px 3px 8px;
+    overflow: hidden;
+    background: rgba(99, 241, 255, 0.028);
+    border: 1px solid rgba(99, 241, 255, 0.13);
+    border-top-color: var(--nw-edge);
+    box-shadow: inset 0 8px 12px -11px var(--nw-edge);
+}
+
+#netops_panel .nw-metric::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 5px;
+    height: 5px;
+    border-right: 1px solid rgba(99, 241, 255, 0.30);
+    border-bottom: 1px solid rgba(99, 241, 255, 0.30);
+}
+
+#netops_panel .nw-m-recv { --nw-edge: rgba(88, 255, 178, 0.75); }
+#netops_panel .nw-m-sent { --nw-edge: rgba(99, 241, 255, 0.78); }
+#netops_panel .nw-m-packets { --nw-edge: rgba(255, 209, 102, 0.76); }
+#netops_panel .nw-m-sockets { --nw-edge: rgba(224, 134, 255, 0.78); }
+
+#netops_panel .nw-m-label {
+    display: block;
+    height: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.105em;
+    color: var(--nw-dim);
+}
+
+#netops_panel .nw-m-recv .nw-m-label { color: rgba(88, 255, 178, 0.83); }
+#netops_panel .nw-m-sent .nw-m-label { color: rgba(99, 241, 255, 0.84); }
+#netops_panel .nw-m-packets .nw-m-label { color: rgba(255, 209, 102, 0.86); }
+#netops_panel .nw-m-sockets .nw-m-label { color: rgba(224, 134, 255, 0.86); }
+
+#netops_panel .nw-m-val {
+    display: block;
+    margin-top: 1px;
+    color: #e8fcff;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 15.3px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-m-unit {
+    color: var(--nw-dim);
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+}
+
+#netops_panel .nw-lower {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 15px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+#netops_panel .nw-lower-col {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#netops_panel .nw-lower-col.right {
+    padding-left: 12px;
+    border-left: 1px dashed rgba(99, 241, 255, 0.13);
+}
+
+#netops_panel .nw-mini-title {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 15px;
+    margin-bottom: 2px;
+    color: var(--nw-teal);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+}
+
+#netops_panel .nw-mini-title::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    transform: rotate(45deg);
+    background: rgba(99, 241, 255, 0.65);
+    flex: 0 0 auto;
+}
+
+#netops_panel .nw-proto-row {
+    display: grid;
+    grid-template-columns: minmax(57px, 1.1fr) minmax(52px, 2.3fr) 36px;
+    align-items: center;
+    gap: 6px;
+    height: 15px;
+    white-space: nowrap;
+}
+
+#netops_panel .nw-proto-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 9.6px;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+}
+
+#netops_panel .nw-bar-track {
+    height: 5px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1px;
+    background: rgba(99, 241, 255, 0.085);
+}
+
+#netops_panel .nw-bar-fill {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: 1px;
+    background: var(--nw-bar, var(--nw-cyan));
+    box-shadow: 0 0 5px var(--nw-bar-glow, rgba(99, 241, 255, 0.36));
+}
+
+#netops_panel .nw-proto-count {
+    text-align: right;
+    color: #d7f7fb;
+    font-size: 9.3px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#netops_panel .nw-service-row {
+    display: grid;
+    grid-template-columns: 41px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+    height: 15px;
+    white-space: nowrap;
+}
+
+#netops_panel .nw-service-port {
+    color: #e2fbff;
+    font-size: 9.8px;
+    font-weight: 700;
+}
+
+#netops_panel .nw-service-name {
+    color: var(--nw-dim);
+    font-size: 8.5px;
+    letter-spacing: 0.035em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#netops_panel .nw-service-count {
+    color: var(--nw-yellow);
+    font-size: 8.7px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+#netops_panel .nw-empty {
+    color: var(--nw-dimmer);
+    font-size: 8.8px;
+    letter-spacing: 0.035em;
+    line-height: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#netops_panel .nw-lastline {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 24px;
+    margin-top: 3px;
+    padding-top: 4px;
+    border-top: 1px dashed rgba(99, 241, 255, 0.15);
+}
+
+#netops_panel .nw-last-packet {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #92cbd4;
+    font-size: 8.6px;
+    letter-spacing: 0.028em;
+}
+
+#netops_panel .nw-last-label {
+    margin-right: 6px;
+    color: var(--nw-dim);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+#netops_panel .nw-last-proto {
+    color: var(--nw-cyan);
+    font-weight: 700;
+}
+
+#netops_panel .nw-last-dir {
+    color: var(--nw-green);
+    font-weight: 700;
+    margin-right: 3px;
+}
+
+#netops_panel button.nw-wireshark-btn {
+    flex: 0 0 auto;
+    height: 23px;
+    padding: 0 9px;
+    outline: none;
+    cursor: pointer;
+    color: var(--nw-cyan-bright);
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 8.7px;
+    font-weight: 700;
+    letter-spacing: 0.105em;
+    white-space: nowrap;
+    border: 1px solid rgba(99, 241, 255, 0.44);
+    border-radius: 2px;
+    background: rgba(99, 241, 255, 0.075);
+    box-shadow: inset 0 0 8px rgba(99, 241, 255, 0.04);
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#netops_panel button.nw-wireshark-btn:hover {
+    color: #021016;
+    background: var(--nw-cyan);
+    border-color: var(--nw-cyan);
+    box-shadow: 0 0 11px rgba(99, 241, 255, 0.42);
+}
+
+#netops_panel button.nw-wireshark-btn:active {
+    background: #b8faff;
+    transform: translateY(0.5px);
+}
+
+#netops_panel .nw-flash {
+    color: var(--nw-yellow);
+}
+
+#netops_panel .nw-standby {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+#netops_panel .nw-standby-glyph {
+    color: var(--nw-cyan);
+    font-size: 27px;
+    line-height: 1;
+    text-shadow: 0 0 14px rgba(99, 241, 255, 0.45);
+    margin-bottom: 3px;
+    animation: nwPulse 2.4s ease-in-out infinite;
+}
+
+#netops_panel .nw-standby-title {
+    color: #d8f9fd;
+    font-family: var(--font_main, "United Sans Medium"), "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+#netops_panel .nw-standby-sub {
+    color: var(--nw-dim);
+    font-size: 10px;
+    letter-spacing: 0.035em;
+}
+
+#netops_panel .nw-standby-sub kbd {
+    display: inline-block;
+    padding: 1px 6px 2px 6px;
+    margin: 0 3px;
+    color: #021016;
+    background: var(--nw-cyan);
+    border-radius: 2px;
+    font-family: "Fira Mono", Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(99, 241, 255, 0.26);
+}
+
+#netops_panel .nw-standby-hint {
+    margin-top: 5px;
+    color: var(--nw-dimmer);
+    font-size: 8.5px;
+    letter-spacing: 0.105em;
+}
+
+@keyframes nwPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.36; }
+}
+
+@media (max-width: 1300px) {
+    #netops_panel .nw-brand-sub { display: none; }
+    #netops_panel .nw-spark { width: 112px; }
+    #netops_panel .nw-target-ip { font-size: 19px; }
+}

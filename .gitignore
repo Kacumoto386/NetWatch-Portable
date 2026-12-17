@@ -1,0 +1,37 @@
+# User data, caches and local backups — never publish
+portable-data/
+backup/
+_publish/
+
+# Third-party binaries / large runtime payloads (distributed via GitHub Releases)
+NetWatch*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+snapshot_blob.bin
+v8_context_snapshot.bin
+vk_swiftshader_icd.json
+locales/
+runtime/
+swiftshader/
+resources/
+app/node_modules/
+app/assets/icons/file-icons.json.tmp
+
+# Native / generated files
+*.node
+*.pdb
+*.log
+*.pcap
+*.pcapng
+
+# Release artifacts
+dist/
+release/
+*.zip
+*.7z
+*.tar.gz
+*.sha256
+*.exe
+*.msi

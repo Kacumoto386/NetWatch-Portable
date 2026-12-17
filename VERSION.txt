@@ -1,0 +1,9 @@
+NETWATCH PORTABLE — PUBLIC SOURCE RELEASE
+Edition: NetWatch 2.2.8 (Windows x64)
+Release: rev5 (2026-12-17)
+Frontend app.asar SHA-256: 8DB670F850F1593CAEE3CB4D738D9C9EFC6F7E62F2F7A505D65C41AD483EB54E
+HUD script version: 1.3
+License: GPL-3.0-only (see LICENSE and NOTICE.md)
+Capture engine: external Wireshark/TShark install (tested with 4.6.10; not bundled)
+Capture driver: external Npcap install (tested with 1.89; not bundled)
+GeoLite2 data: MaxMind GeoLite2 (CC BY-SA 4.0 + EULA; included in release assets, see NOTICE.md)
